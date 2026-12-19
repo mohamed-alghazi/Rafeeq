@@ -4,9 +4,13 @@ Rafeeq is an Arabic and English AI assistant for municipal services. Ask “How 
 
 I built it as an individual project for [SDAIA Academy’s Advanced Agentic AI Systems Engineering course](https://github.com/SDAIAAcademy/agentic-ai).
 
-![Rafeeq service portal](docs/images/rafeeq-portal.png)
+![Rafeeq desktop portal with Arabic navigation and language switch](docs/images/rafeeq-portal.png)
+
+[Mobile view](docs/images/rafeeq-mobile.png)
 
 ## How it works
+
+Select **EN** or **عربي** beside the Rafeeq logo to switch languages without losing your current session.
 
 - Calculate fees and search the five local policy documents without signing in. A 3 m² illuminated sign costs 750 SAR under POL-02.
 - Select **ابدأ الخدمة** to check an application, book or change an inspection, request a refund or escalate a delay.

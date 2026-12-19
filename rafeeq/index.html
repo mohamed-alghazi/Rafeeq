@@ -47,11 +47,13 @@ html[dir=rtl] .navlinks{direction:rtl}
 .brand{background:#090909;color:white;padding:9px 17px 11px;border-radius:7px;font-size:31px}
 .wrap.nav{max-width:1600px;padding-inline:clamp(16px,4vw,68px);justify-content:flex-start;gap:20px}
 .nav .navlinks{flex:none;margin-left:auto;gap:clamp(22px,3vw,52px)}
-#language{direction:ltr;gap:0;display:flex;align-items:center}
-#language button{color:#59667b;font-size:14px;background:transparent;padding:9px 10px;font-weight:600}
-#language button[aria-pressed=true],#language button:hover{color:#1458cc;font-weight:800}
-#language button:lang(ar){font-size:16px}
-#language span{width:1px;height:15px;background:#c3ccda}
+#language{direction:ltr;display:flex;position:relative;isolation:isolate;background:white;border:1.5px solid #111;border-radius:99px;padding:3px}
+#language button{font:700 13px/1 Arial;color:#111;background:transparent;width:55px;height:30px;border-radius:99px;padding:0}
+#language button:lang(ar){font:700 15px/1 Tajawal;padding-top:3px}
+#language span{position:absolute;inset:3px auto 3px 3px;width:55px;background:#101010;border-radius:99px;z-index:-1}
+#language:has([lang=ar][aria-pressed=true]) span{transform:translateX(100%)}
+#language button[aria-pressed=true]{color:white}
+@media(prefers-reduced-motion:no-preference){#language span{transition:transform .26s ease}#language button{transition:color .2s}}
 @media(max-width:720px){.wrap.nav{gap:9px}}
 #connection:empty{display:none}
 .hero h1:lang(ar){font-size:clamp(42px,4.5vw,64px);line-height:1.19}
@@ -59,24 +61,31 @@ html[dir=rtl] .navlinks{direction:rtl}
 .service-card strong:lang(ar),.navlinks a:lang(ar){font-weight:800;font-size:18px}
 .service-card small:lang(ar){font-size:13px}
 label:lang(ar),.muted:lang(ar),.notice:lang(ar),.tabs button:lang(ar){font-size:15px}
-.visual{display:flex;flex-direction:column;gap:48px;justify-content:center;direction:ltr;align-items:flex-start}
-.visual i{display:block;height:3px;background:linear-gradient(90deg,#ffffff33,#fff);border-radius:3px;width:73%;position:relative}
-.visual i:nth-child(2){width:80%;margin-left:17%}
-.visual i:nth-child(3){width:56%;margin-left:8%}
-.visual i:after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);background:white;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 7px #ffffff14}
+.visual{display:block;min-height:0;direction:ltr}
+.visual svg{width:100%;display:block;overflow:visible}
+.eyebrow{width:fit-content;border:1px solid #ffffff52;background:#ffffff09;border-radius:7px;padding:6px 12px;color:#e1eeff}
+.eyebrow:before{width:6px;height:6px;border-radius:50%;background:white}
 @media(prefers-reduced-motion:no-preference){
-.visual i{transition:translate .35s ease-out;animation:flow 5s ease-in-out infinite alternate;transform-origin:left}
-.visual i:nth-child(2){animation-delay:-3s}
-.visual i:nth-child(3){animation-delay:-1.5s}
-@keyframes flow{from{transform:scaleX(.84)}to{transform:scaleX(1)}}
+.visual .track{transition:translate .4s ease-out}
+.spark{stroke-dasharray:12 88;animation:travel 6s linear infinite;stroke-linecap:round}
+@keyframes travel{to{stroke-dashoffset:-100}}
 .brand{transition:transform .2s}.brand:hover{transform:translateY(-2px)}
 }
 @media(max-width:720px){
-.brand{font-size:26px;padding:7px 14px 9px}.hero .visual,html[dir=ltr] .hero .visual{position:relative;left:auto;right:auto;min-height:0;width:115px;gap:9px;opacity:.85;justify-self:end;grid-row:1;margin-bottom:12px}
-.visual i{height:1px}.visual i:after{width:4px;height:4px;box-shadow:none}
+.brand{font-size:26px;padding:7px 14px 9px}.hero .visual,html[dir=ltr] .hero .visual{position:relative;left:auto;right:auto;min-height:0;width:100%;opacity:1;grid-row:2;margin:18px 0 0}
+.hero .visual svg{height:136px}.hero{padding-top:24px;padding-bottom:50px}
 .hero h1:lang(ar){font-size:38px}.hero p:lang(ar){font-size:16px}
 .service-card strong:lang(ar){font-size:14px}.service-card small:lang(ar){font-size:11px}
 }
+
+.service-card,.workspace>.card,.workspace aside>.card,.proposal{
+ border:1.5px solid #528afa;box-shadow:0 3px 10px #1957ad09;
+}
+.service-card:hover,.service-card:focus-visible{border-color:#185cd9;background:#f0f6ff}
+.service-card[aria-pressed=true]{background:#dfecff;border-color:#155edc;box-shadow:inset 0 0 0 1px #155edc}
+.service-card[aria-pressed=true] strong{color:#104bae}
+.service-card[aria-pressed=true] small{color:#385882}
+#pending .empty{border-color:#81aafa}
 </style>
 </head>
 <body>
@@ -87,8 +96,12 @@ label:lang(ar),.muted:lang(ar),.notice:lang(ar),.tabs button:lang(ar){font-size:
 
 </div></header>
 <section class="hero"><div class="wrap">
-<div><div class="eyebrow">خدمات مدار البلدية · مشروع تجريبي</div><h1>خدماتك البلدية،<br>أقرب إليك.</h1><p>كم رسوم لوحتك؟ ومتى موعد الفحص؟ اسأل رفيق، مساعدك بالذكاء الاصطناعي، أو اختر خدمتك مباشرة.</p><div class="hero-actions"><button class="primary" id="choose" aria-haspopup="dialog">ابدأ الخدمة ←</button><a class="outline" href="#workspace" data-tab="policy">استعرض السياسات</a></div></div>
-<div class="visual" aria-hidden="true"><i></i><i></i><i></i></div>
+<div><div class="eyebrow">خدمات مدار البلدية · مشروع تدريبي</div><h1>خدماتك البلدية،<br>أقرب إليك.</h1><p>كم رسوم لوحتك؟ ومتى موعد الفحص؟ اسأل رفيق، مساعدك بالذكاء الاصطناعي، أو اختر خدمتك مباشرة.</p><div class="hero-actions"><button class="primary" id="choose" aria-haspopup="dialog">ابدأ الخدمة ←</button><a class="outline" href="#workspace" data-tab="policy">استعرض السياسات</a></div></div>
+<div class="visual" aria-hidden="true"><svg viewBox="0 0 460 300" fill="none" stroke="#fff">
+<g stroke-opacity=".23" stroke-width="1.2">
+<path d="M8 248H452M38 248V177H78V248M78 211H110V248M104 185V107L133 78L162 107V248M114 109H152M119 124V205M133 124V205M147 124V205M182 248L225 52L266 248M225 52V16M195 190H254M201 159H247M210 126H240M277 248V78H335V248M277 78L306 45L335 78M286 78L306 45L326 78M353 248V136H398V248M398 190H427V248"/>
+<circle cx="365" cy="57" r="22"/><path d="M20 259H436M65 269H390"/>
+</g><path d="M288 91h36" stroke-opacity=".23"/><path d="M288 107h36" stroke-opacity=".23"/><path d="M288 123h36" stroke-opacity=".23"/><path d="M288 139h36" stroke-opacity=".23"/><path d="M288 155h36" stroke-opacity=".23"/><path d="M288 171h36" stroke-opacity=".23"/><path d="M288 187h36" stroke-opacity=".23"/><path d="M288 203h36" stroke-opacity=".23"/><path d="M288 219h36" stroke-opacity=".23"/><g class="track"><path d="M15 63h140" stroke-opacity=".53"/><path class="spark" pathLength="100" d="M15 63h140" stroke-width="2" style="animation-delay:-0.0s"/><circle cx="155" cy="63" r="4" fill="white" stroke="#ffffff28" stroke-width="7" paint-order="stroke"/></g><g class="track"><path d="M290 106h151" stroke-opacity=".53"/><path class="spark" pathLength="100" d="M290 106h151" stroke-width="2" style="animation-delay:-0.93s"/><circle cx="441" cy="106" r="4" fill="white" stroke="#ffffff28" stroke-width="7" paint-order="stroke"/></g><g class="track"><path d="M35 150h162" stroke-opacity=".53"/><path class="spark" pathLength="100" d="M35 150h162" stroke-width="2" style="animation-delay:-1.86s"/><circle cx="197" cy="150" r="4" fill="white" stroke="#ffffff28" stroke-width="7" paint-order="stroke"/></g><g class="track"><path d="M230 193h186" stroke-opacity=".53"/><path class="spark" pathLength="100" d="M230 193h186" stroke-width="2" style="animation-delay:-2.79s"/><circle cx="416" cy="193" r="4" fill="white" stroke="#ffffff28" stroke-width="7" paint-order="stroke"/></g><g class="track"><path d="M5 227h136" stroke-opacity=".53"/><path class="spark" pathLength="100" d="M5 227h136" stroke-width="2" style="animation-delay:-3.72s"/><circle cx="141" cy="227" r="4" fill="white" stroke="#ffffff28" stroke-width="7" paint-order="stroke"/></g><g class="track"><path d="M120 280h198" stroke-opacity=".53"/><path class="spark" pathLength="100" d="M120 280h198" stroke-width="2" style="animation-delay:-4.65s"/><circle cx="318" cy="280" r="4" fill="white" stroke="#ffffff28" stroke-width="7" paint-order="stroke"/></g></svg></div>
 </div></section>
 <dialog id="chooser" aria-labelledby="choose-title">
 <div class="card-head"><h2 id="choose-title">اختر الخدمة</h2><button class="plain" id="dismiss" aria-label="إغلاق">✕</button></div>
@@ -147,7 +160,7 @@ const translations={
   "التحقق من الطلب": "Verify application",
   "جاري التحقق": "Connecting",
   "جلسة جديدة": "New session",
-  "خدمات مدار البلدية · مشروع تجريبي": "Madar municipal services · Training project",
+  "خدمات مدار البلدية · مشروع تدريبي": "Madar municipal services · Training project",
   "خدماتك البلدية،": "Municipal services,",
   "أقرب إليك.": "closer to you.",
   "كم رسوم لوحتك؟ ومتى موعد الفحص؟ اسأل رفيق، مساعدك بالذكاء الاصطناعي، أو اختر خدمتك مباشرة.": "How much will your sign permit cost? When is your inspection? Ask Rafeeq, your AI assistant, or choose a service directly.",
@@ -427,13 +440,13 @@ $('language').onclick=event=>{
  localize(document.body);
 };
 const hero=document.querySelector('.hero');
-const rails=hero.querySelectorAll('.visual i');
+const rails=hero.querySelectorAll('.visual .track');
 hero.addEventListener('pointermove',event=>{
  if(event.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const bounds=hero.getBoundingClientRect();
  const x=(event.clientX-bounds.left)/bounds.width-.5;
  const y=(event.clientY-bounds.top)/bounds.height-.5;
- rails.forEach((line,i)=>line.style.translate=[24,-30,48][i]*x+'px '+y*(12+i*6)+'px');
+ rails.forEach((line,i)=>line.style.translate=[24,-30,48][i%3]*x+'px '+y*(9+i*2)+'px');
 });
 hero.addEventListener('pointerleave',()=>rails.forEach(line=>line.style.translate=''));
 document.querySelector('a[href="#account"]').onclick=()=>{$('account').open=true;};
