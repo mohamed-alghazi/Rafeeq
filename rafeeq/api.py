@@ -209,3 +209,9 @@ def decision(proposal_id: str, body: Decision, actor=Depends(verified)):
     token, owner = actor
     try: return store.decide(proposal_id, body.approve, owner, token)
     except ValueError as exc: raise HTTPException(409, str(exc))
+
+
+@app.get('/fonts/{weight}.woff2', include_in_schema=False)
+def arabic_font(weight: Literal['500', '700']):
+    return FileResponse(Path(__file__).with_name('fonts') / f'{weight}.woff2',
+                        media_type='font/woff2')

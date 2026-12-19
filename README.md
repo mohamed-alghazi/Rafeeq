@@ -1,6 +1,8 @@
 # Rafeeq
 
-Rafeeq helps people check municipal applications, calculate permit fees and manage inspection appointments in Arabic. I built it as an individual project for [SDAIA Academy’s Advanced Agentic AI Systems Engineering course](https://github.com/SDAIAAcademy/agentic-ai).
+Rafeeq is an Arabic and English AI assistant for municipal services. Ask “How much does a 3 m² illuminated sign cost?” and Rafeeq can look up the policy, use the fee calculator and explain the 750 SAR charge. After verification, it can check your application and prepare requests for your approval.
+
+I built it as an individual project for [SDAIA Academy’s Advanced Agentic AI Systems Engineering course](https://github.com/SDAIAAcademy/agentic-ai).
 
 ![Rafeeq service portal](docs/images/rafeeq-portal.png)
 

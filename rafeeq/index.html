@@ -15,16 +15,41 @@ main.wrap{position:relative;margin-top:-34px;padding-bottom:35px}.service-grid{d
 @media(max-width:950px){.navlinks{gap:15px}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap{gap:30px}.workspace{grid-template-columns:1fr 310px}.wrap{padding-inline:22px}.card{padding:18px}}
 @media(max-width:720px){.nav{height:65px;gap:12px}.navlinks,.nav-actions .status{display:none}.wrap{padding-inline:16px}.hero{padding:36px 0 63px}.hero .wrap{grid-template-columns:1fr;gap:0}.hero h1{font-size:36px}.hero p{font-size:15px}.hero .visual{position:absolute;left:-165px;top:0;width:260px;opacity:.35}.hero .wrap>div:first-child{position:relative;z-index:1}.service-grid{gap:9px;margin-bottom:20px}.service-card{min-height:84px;padding:10px;gap:7px}.service-card strong{font-size:13px}.service-card small{font-size:10px}.service-icon{width:33px;height:33px}.workspace{grid-template-columns:1fr;gap:0}.card{padding:16px}.footer .wrap{display:block}.fields{grid-template-columns:1fr}.wide{grid-column:auto}.tabs button{font-size:13px}.hero-actions{gap:8px}.hero-actions a,.hero-actions button{font-size:13px}.nav-actions .outline{font-size:12px}.nav-actions .primary{font-size:12px}}
 dialog{width:min(420px,92vw);border:0;border-radius:18px;color:var(--ink);padding:22px}dialog::backdrop{background:#091d41aa}.choices{display:grid;gap:8px}.choices button{text-align:right;display:flex;justify-content:space-between;align-items:center}.choices button:after{content:"←"}.service-card:hover{transform:translateY(-3px)}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none}.service-card:hover{transform:none}}
-</style>
+
+@font-face{font-family:Plex;src:url(/fonts/500.woff2) format("woff2");font-weight:100 549;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Plex;src:url(/fonts/700.woff2) format("woff2");font-weight:550 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+body{font-family:Plex,system-ui,sans-serif}
+.hero h1:lang(ar),.brand:lang(ar){letter-spacing:normal}
+.navlinks,.tabs button,.service-card strong{font-weight:700}
+.navlinks,.service-card strong{font-size:16px}
+.visual:before,.visual:after{transform:none;border-radius:0;width:86%;height:68%;border-color:#ffffff70;translate:-6% -12%}
+.visual:after{width:48%;height:110%;translate:19% 4%;border-color:#ffffffa0}
+html[dir=ltr] .service-card,html[dir=ltr] .choices button,html[dir=ltr] .policy h3{text-align:left}
+html[dir=ltr] .visual{right:0;left:auto}
+.service-card[aria-pressed=true] .service-icon,.service-card:hover .service-icon{background:var(--blue);color:white}
+.service-card[aria-pressed=true]{box-shadow:inset 0 -3px var(--blue)}
+@media(max-width:1060px){.navlinks{display:none}}
+@media(max-width:720px){.service-card strong{font-size:13px}.nav-actions{gap:5px}.brand{font-size:27px}.nav-actions button{padding:8px;font-size:12px}.hero .visual{left:-190px;opacity:.23}html[dir=ltr] .visual{right:-190px}.service-card{overflow-wrap:anywhere}.tabs button{padding:9px 5px;font-size:12px}}
+@media(prefers-reduced-motion:no-preference){
+.visual:before{animation:drift 8s ease-in-out infinite alternate}
+.visual:after{animation:drift 10s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(12px,-10px);border-color:#ffffffbd}}
+.pane:not([hidden]),dialog[open],.result:not([hidden]),.proposal{animation:enter .25s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(7px)}}
+.service-icon,.service-card{transition:all .22s ease}
+.service-card:hover .service-icon{transform:scale(1.08)}
+.choices button:hover{transform:translateY(-2px)}
+}
+.navlinks a{position:relative}.navlinks a:after{content:"";position:absolute;inset-inline-start:0;bottom:-5px;width:0;height:2px;background:var(--blue)}.navlinks a:is(:hover,:focus-visible):after{width:100%}.service-card:is(:hover,:focus-visible) strong{color:var(--blue)}@media(prefers-reduced-motion:no-preference){.navlinks a:after{transition:width .24s ease}.service-card strong{transition:color .2s ease}}</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap nav">
 <a href="#" class="brand" lang="en">Rafeeq</a>
 <nav class="navlinks" aria-label="التنقل"><a href="#services">الخدمات</a><a href="#workspace">مركز الخدمة</a><a href="#account">التحقق من الطلب</a></nav>
-<div class="nav-actions"><div class="status"><span class="dot" id="health-dot"></span><span id="health-text">جاري التحقق</span></div><button id="start-demo" class="primary">جلسة جديدة</button></div>
+<div class="nav-actions"><button id="language" class="plain" lang="en">English</button><div class="status"><span class="dot" id="health-dot"></span><span id="health-text">جاري التحقق</span></div><button id="start-demo" class="primary">جلسة جديدة</button></div>
 </div></header>
 <section class="hero"><div class="wrap">
-<div><div class="eyebrow">خدمات مدار البلدية · مشروع تجريبي</div><h1>خدماتك البلدية،<br>أقرب إليك.</h1><p>استعلم عن الطلبات، احسب الرسوم، وجهّز إجراءاتك البلدية بسهولة. تحكّم في كل إجراء قبل الموافقة عليه.</p><div class="hero-actions"><button class="primary" id="choose" aria-haspopup="dialog">ابدأ الخدمة ←</button><a class="outline" href="#workspace" data-tab="policy">استعرض السياسات</a></div></div>
+<div><div class="eyebrow">خدمات مدار البلدية · مشروع تجريبي</div><h1>خدماتك البلدية،<br>أقرب إليك.</h1><p>اسأل رفيق، مساعدك بالذكاء الاصطناعي، عن رسوم الترخيص أو حالة طلبك. يراجع السياسات ويجهّز الإجراء لتوافق عليه قبل تنفيذه.</p><div class="hero-actions"><button class="primary" id="choose" aria-haspopup="dialog">ابدأ الخدمة ←</button><a class="outline" href="#workspace" data-tab="policy">استعرض السياسات</a></div></div>
 <div class="visual" aria-hidden="true"></div>
 </div></section>
 <dialog id="chooser" aria-labelledby="choose-title">
@@ -76,6 +101,179 @@ dialog{width:min(420px,92vw);border:0;border-radius:18px;color:var(--ink);paddin
 </aside></div></main>
 <footer class="footer"><div class="wrap"><span>رفيق · مشروع تعليمي ضمن أكاديمية سدايا</span><span>بيانات اصطناعية فقط · لا توجد خدمات حكومية أو مدفوعات فعلية.</span></div></footer>
 <script>
+const translations={
+  "رفيق | Rafeeq": "Rafeeq",
+  "التنقل": "Navigation",
+  "الخدمات": "Services",
+  "مركز الخدمة": "Service center",
+  "التحقق من الطلب": "Verify application",
+  "جاري التحقق": "Connecting",
+  "جلسة جديدة": "New session",
+  "خدمات مدار البلدية · مشروع تجريبي": "Madar municipal services · Training project",
+  "خدماتك البلدية،": "Municipal services,",
+  "أقرب إليك.": "closer to you.",
+  "اسأل رفيق، مساعدك بالذكاء الاصطناعي، عن رسوم الترخيص أو حالة طلبك. يراجع السياسات ويجهّز الإجراء لتوافق عليه قبل تنفيذه.": "Ask Rafeeq, your AI assistant, about permit fees or application status. It checks policies and prepares requests for your approval.",
+  "ابدأ الخدمة ←": "Choose a service →",
+  "استعرض السياسات": "Browse policies",
+  "اختر الخدمة": "Choose a service",
+  "إغلاق": "Close",
+  "متابعة الطلبات": "Applications",
+  "الحالة والمواعيد والإجراءات": "Status and appointments",
+  "حاسبة الرسوم": "Fee calculator",
+  "حسب نوع الترخيص": "By permit type",
+  "دليل السياسات": "Policy library",
+  "لوائح ومصادر موثقة": "Rules and sources",
+  "اسأل رفيق": "Ask Rafeeq",
+  "المساعد الذكي": "AI assistant",
+  "كيف نساعدك اليوم؟": "How can we help?",
+  "طريقة الخدمة": "Service type",
+  "الطلبات": "Applications",
+  "الرسوم": "Fees",
+  "السياسات": "Policies",
+  "المحادثة": "Chat",
+  "استعلم عن طلب أو جهّز إجراءً مباشرة. يتطلب الوصول التحقق من صاحب الطلب التجريبي.": "Verify the sample applicant to check a record or prepare a request.",
+  "نوع الخدمة": "Service",
+  "استعلام عن حالة الطلب": "Check application status",
+  "عرض مواعيد الفحص": "List inspections",
+  "طلب موعد فحص": "Book an inspection",
+  "تغيير موعد": "Reschedule",
+  "طلب استرداد رسوم": "Request a refund",
+  "تصعيد طلب متأخر": "Escalate a delay",
+  "رقم الطلب": "Application ID",
+  "معرّف الفحص": "Inspection ID",
+  "التاريخ (الأحد–الخميس)": "Date (Sunday–Thursday)",
+  "استعلام عن الطلب": "Check status",
+  "التحقق من الهوية": "Verify identity",
+  "احسب التكلفة بدقة وفق السياسة التجريبية POL-02، دون الحاجة إلى نموذج خارجي.": "Calculate fees under sample policy POL-02 without an external model.",
+  "نوع الترخيص": "Permit type",
+  "لوحة إعلانية": "Sign",
+  "بناء": "Building",
+  "ترميم": "Renovation",
+  "عربة طعام": "Food truck",
+  "فعالية": "Event",
+  "المساحة (م²)": "Area (m²)",
+  "عدد الأيام": "Days",
+  "لوحة مضيئة": "Illuminated sign",
+  "ترميم إنشائي": "Structural work",
+  "مستفيد ضمان اجتماعي": "Social security beneficiary",
+  "مسكن أساسي": "Primary residence",
+  "احسب الرسوم": "Calculate fees",
+  "ابحث في وثائق مدار المحلية واعرض النص الأصلي للسياسة.": "Search local Madar documents and read the original policy.",
+  "سؤال عن السياسات": "Policy question",
+  "مثلاً: ما رسوم اللوحة المضيئة؟": "How much does an illuminated sign cost?",
+  "رسوم لوحة مضيئة": "Illuminated sign fees",
+  "رسوم اللوحات": "Sign fees",
+  "الاسترداد": "Refunds",
+  "التحقق": "Verification",
+  "طريقة البحث": "Search method",
+  "بحث هجين (B)": "Hybrid (B)",
+  "بحث بالكلمات (A)": "Words (A)",
+  "بحث في السياسات": "Search policies",
+  "المحادثة الذكية تستخدم نموذجًا خارجيًا عند توفره. الخدمات المباشرة متاحة حتى عند توقفه.": "Chat uses an external model when available. Direct services work independently.",
+  "كم رسوم لوحة مضيئة مساحتها 3 متر مربع؟": "What is the fee for a 3 m² illuminated sign?",
+  "رسوم لوحة": "Sign fee",
+  "ما حالة الطلب MDR-1001؟": "What is the status of MDR-1001?",
+  "حالة طلبي": "My application",
+  "أريد استرداد رسوم الطلب المرفوض MDR-1002": "Request a refund for rejected application MDR-1002",
+  "طلب استرداد": "Refund request",
+  "اعرض مواعيد الفحص للطلب MDR-1001": "List inspections for MDR-1001",
+  "مواعيدي": "My appointments",
+  "اسأل عن خدمة أو رسوم أو سياسة.": "Ask about a service, fee or policy.",
+  "اكتب سؤالك": "Your question",
+  "كيف يمكنني مساعدتك؟": "How can I help?",
+  "إرسال ←": "Send →",
+  "مسح المحادثة": "Clear chat",
+  "الجلسة التجريبية": "Sample session",
+  "ابدأ خدمة مباشرة؛ سيتم إنشاء جلسة تلقائيًا عند الحاجة. لا تدخل معلومات شخصية حقيقية.": "A session starts automatically when needed. Use fictional details only.",
+  "التحقق من صاحب الطلب": "Verify applicant",
+  "بيانات وهمية للتجربة فقط:": "Sample details only:",
+  "· آخر 4 أرقام:": "· Last four digits:",
+  "· الجوال:": "· Mobile:",
+  "تعبئة بيانات التجربة": "Fill sample details",
+  "آخر 4 أرقام من الهوية": "Last four ID digits",
+  "الجوال المسجل": "Registered mobile",
+  "تحقق": "Verify",
+  "تحتاج الإجراءات إلى التحقق. صلاحية التحقق 30 دقيقة.": "Verification lasts 30 minutes.",
+  "الإجراءات المعلقة": "Pending actions",
+  "راجع الطلب قبل الموافقة.": "Review each request before approval.",
+  "تحديث": "Refresh",
+  "لا توجد إجراءات معلقة في الجلسة.": "No pending actions in this session.",
+  "رفيق · مشروع تعليمي ضمن أكاديمية سدايا": "Rafeeq · SDAIA Academy course project",
+  "بيانات اصطناعية فقط · لا توجد خدمات حكومية أو مدفوعات فعلية.": "Synthetic data only · No government transactions or payments.",
+  "حجز فحص": "Book inspection",
+  "تصعيد الطلب": "Escalate application",
+  "قيد المراجعة": "Under review",
+  "يحتاج معلومات": "Information required",
+  "مرفوض": "Rejected",
+  "مسحوب قبل المراجعة": "Withdrawn before review",
+  "مسحوب أثناء المراجعة": "Withdrawn during review",
+  "دفعة مكررة": "Duplicate payment",
+  "تجهيز طلب فحص": "Prepare inspection",
+  "تجهيز تغيير موعد": "Prepare reschedule",
+  "تجهيز استرداد": "Prepare refund",
+  "تجهيز تصعيد": "Prepare escalation",
+  "تحقق من بيانات الطلب أولاً.": "Verify the application first.",
+  "بيانات التحقق غير صحيحة.": "Incorrect verification details.",
+  "تم قفل التحقق بعد ثلاث محاولات.": "Verification locked after three attempts.",
+  "الطلب غير متاح لصاحب الجلسة.": "Application unavailable to this applicant.",
+  "انتهت الجلسة؛ ابدأ جلسة جديدة.": "Session expired. Start a new session.",
+  "المحادثة الذكية غير متاحة الآن. استخدم الخدمات المباشرة أو دليل السياسات.": "Chat unavailable. Use direct services or policy search.",
+  "تعذر قراءة استجابة الخادم، حاول مرة أخرى.": "Could not read the server response. Try again.",
+  "تعذر تنفيذ الطلب": "Request failed",
+  "تحقق من الطلب لإظهار الإجراءات.": "Verify the applicant to view actions.",
+  "للإجراءات، تحقق من بيانات الطلب التجريبي.": "Verify the sample applicant to continue.",
+  "الجلسة جاهزة. لا تشارك بيانات شخصية حقيقية.": "Session ready. Use fictional details only.",
+  "الخدمات متاحة": "Services available",
+  "الخدمات المحلية متاحة": "Local services available",
+  "النموذج الخارجي غير مُعدّ. يمكنك استخدام الطلبات والرسوم والسياسات.": "Chat is not configured. Applications, fees and policies are available.",
+  "تعذر الاتصال": "Connection failed",
+  "تم التحقق بنجاح. الصلاحية 30 دقيقة.": "Verified for 30 minutes.",
+  "الحالة": "Status",
+  "الرسوم المدفوعة": "Fees paid",
+  " ريال": " SAR",
+  "تاريخ التقديم": "Submitted",
+  "لا توجد مواعيد مسجلة.": "No inspections scheduled.",
+  "التاريخ": "Date",
+  "تغيير الموعد": "Change date",
+  "تم تجهيز الطلب — بانتظار موافقتك": "Request ready for approval",
+  "الخدمة": "Service",
+  "المبلغ": "Amount",
+  "يحتاج إلى مراجعة موظف مالي.": "Finance review required.",
+  "الموعد": "Appointment",
+  "السياسة": "Policy",
+  "تحقق من البيانات التجريبية أولاً.": "Verify the sample details first.",
+  "جاري تنفيذ الاستعلام...": "Checking…",
+  "تم بنجاح.": "Done.",
+  "الرسوم التقديرية": "Estimated fee",
+  "المصدر: ": "Source: ",
+  " · سياسة تجريبية": " · Sample policy",
+  "\nالتاريخ: ": "\nDate: ",
+  "\nالتاريخ السابق: ": "\nPrevious date: ",
+  "\nالمبلغ: ": "\nAmount: ",
+  " — يحتاج مراجعة موظف مالي": " — Finance review required",
+  "\nأيام العمل المتأخرة: ": "\nWorking days overdue: ",
+  "لا توجد إجراءات معلقة.": "No pending actions.",
+  "تأكيد الإجراء": "Approve",
+  "رفض": "Reject",
+  "تم رفض الإجراء.": "Request rejected.",
+  "تم تسجيل طلب الاسترداد بانتظار الموظف المالي. لم يُدفع مبلغ.": "Refund awaiting finance review. No payment made.",
+  "تم تسجيل طلب الاسترداد. لا توجد مدفوعات فعلية.": "Refund recorded. No real payment made.",
+  "تم تسجيل التصعيد بانتظار المشرف.": "Escalation awaiting supervisor review.",
+  "تم تغيير الموعد بعد موافقتك.": "Appointment changed after approval.",
+  "تم الحجز بعد موافقتك.": "Appointment booked after approval.",
+  "اكتب سؤالاً للبحث.": "Enter a search question.",
+  "جاري البحث محليًا...": "Searching locally…",
+  "عرض النص الكامل": "View full text",
+  "تم العثور على ": "Found ",
+  " نتيجة من السياسات المحلية.": " local policy result(s).",
+  "لا توجد سياسة مطابقة للسؤال.": "No matching policy.",
+  "رفيق يراجع طلبك…": "Rafeeq is reviewing your request…",
+  "أنت": "You",
+  "رفيق": "Rafeeq",
+  "تنبيه": "Notice",
+  "توقف الطلب: ": "Request stopped: ",
+  "تم مسح المحادثة.": "Chat cleared."
+};
 const $=id=>document.getElementById(id);
 let sessionToken='', applicantVerified=false, starting=null, providerReady=false, active=0;
 const kinds={inspection:'حجز فحص',reschedule:'تغيير موعد',refund:'طلب استرداد',escalation:'تصعيد الطلب'};
@@ -108,9 +306,23 @@ function serviceResult(a,r){const el=$('service-result');el.replaceChildren();el
 else if(a==='inspections'){if(!r.inspections.length)list.append(node('p','لا توجد مواعيد مسجلة.'));for(const i of r.inspections){const item=row('التاريخ',i.day);const b=node('button','تغيير الموعد','secondary');b.onclick=()=>{$('service-action').value='reschedule';updateService();$('service-id').value=i.inspection_id;$('service-day').focus();};list.append(item,node('div',i.inspection_id,'inspection-id'),b);}}
 else{list.append(node('strong','تم تجهيز الطلب — بانتظار موافقتك'),row('الخدمة',kinds[r.kind]||r.kind),row('رقم الطلب',r.application_id));if(r.amount_sar!==undefined)list.append(row('المبلغ',r.amount_sar+' ريال'));if(r.finance_required)list.append(node('p','يحتاج إلى مراجعة موظف مالي.'));if(r.day)list.append(row('الموعد',r.day));if(r.source)list.append(row('السياسة',r.source));}}
 $('service-form').onsubmit=e=>{e.preventDefault();task($('service-submit'),async()=>{if(!applicantVerified){openVerification();throw Error('تحقق من البيانات التجريبية أولاً.');}const a=$('service-action').value;notify('service-status','جاري تنفيذ الاستعلام...');const r=await post('/api/services',{action:a,application_id:a==='reschedule'?'':$('service-app').value,inspection_id:a==='reschedule'?$('service-id').value:'',day:['inspection','reschedule'].includes(a)?$('service-day').value:''});serviceResult(a,r.result);notify('service-status','تم بنجاح.','success');await refresh();},'service-status');};
-function updateFee(){const p=$('permit').value;for(const [label,show] of [['area-label',['SGN','BLD','REN'].includes(p)],['days-label',p==='EVT'],['light-label',p==='SGN'],['structural-label',p==='REN'],['social-label',p==='REN'],['residence-label',p==='REN']])$(label).hidden=!show;$('fee-result').hidden=true;notify('fee-status','');}
+function updateFee(){const p=$('permit').value;for(const [label,show] of [['area-label',['SGN','BLD','REN'].includes(p)],['days-label',p==='EVT'],['light-label',p==='SGN'],['structural-label',p==='REN'],['social-label',p==='REN'],['residence-label',p==='REN']]){ $(label).hidden=!show;$(label).querySelector('input').disabled=!show; }$('fee-result').hidden=true;notify('fee-status','');}
 $('permit').onchange=updateFee;
-$('fee-form').onsubmit=e=>{e.preventDefault();task(e.target.querySelector('button'),async()=>{const p=$('permit').value;const r=await post('/api/fees',{permit_type:p,area:['SGN','BLD','REN'].includes(p)?Number($('area').value):0,days:p==='EVT'?Number($('days').value):1,illuminated:p==='SGN'&&$('illuminated').checked,structural:p==='REN'&&$('structural').checked,social_security:p==='REN'&&$('social').checked,primary_residence:p==='REN'&&$('residence').checked});const el=$('fee-result');el.replaceChildren(node('small','الرسوم التقديرية'),node('strong',new Intl.NumberFormat('en-SA').format(r.fee_sar)+' ريال','big'),node('small','المصدر: '+r.source+' · سياسة تجريبية'));el.hidden=false;notify('fee-status','','success');},'fee-status');};
+let revision=0, timer;
+async function quoteFee(){
+ clearTimeout(timer);
+ const request=++revision;
+ $('fee-result').hidden=true;
+ try{const p=$('permit').value;const r=await post('/api/fees',{permit_type:p,area:['SGN','BLD','REN'].includes(p)?Number($('area').value):0,days:p==='EVT'?Number($('days').value):1,illuminated:p==='SGN'&&$('illuminated').checked,structural:p==='REN'&&$('structural').checked,social_security:p==='REN'&&$('social').checked,primary_residence:p==='REN'&&$('residence').checked});if(request!==revision)return;const el=$('fee-result');el.replaceChildren(node('small','الرسوم التقديرية'),node('strong',new Intl.NumberFormat('en-SA').format(r.fee_sar)+' ريال','big'),node('small','المصدر: '+r.source+' · سياسة تجريبية'));el.hidden=false;notify('fee-status','','success');}catch(err){if(request===revision)notify('fee-status',err.message,'error');}
+}
+$('fee-form').onsubmit=e=>{e.preventDefault();quoteFee()};
+$('fee-form').oninput=()=>{
+ ++revision;
+ clearTimeout(timer);
+ $('fee-result').hidden=true;
+ notify('fee-status','');
+ timer=setTimeout(quoteFee,320);
+};
 function details(p){const d=p.details||{};let text=(kinds[p.kind]||p.kind)+' · '+p.application_id;if(d.day)text+='\nالتاريخ: '+d.day;if(d.old_day)text+='\nالتاريخ السابق: '+d.old_day;if(d.amount_sar!==undefined)text+='\nالمبلغ: '+d.amount_sar+' ريال'+(d.finance_required?' — يحتاج مراجعة موظف مالي':'');if(d.overdue_working_days)text+='\nأيام العمل المتأخرة: '+d.overdue_working_days;return text;}
 async function refresh(){if(!sessionToken||!applicantVerified){$('pending').replaceChildren(node('div','تحقق من الطلب لإظهار الإجراءات.','empty'));return;}try{const token=sessionToken,items=await api('/api/proposals');if(token!==sessionToken)return;$('pending').replaceChildren();if(!items.length)$('pending').append(node('div','لا توجد إجراءات معلقة.','empty'));for(const p of items){const d=node('div',undefined,'proposal');d.append(node('p',details(p)));for(const [t,approve] of [['تأكيد الإجراء',true],['رفض',false]]){const b=node('button',t,approve?'primary':'reject');b.onclick=async()=>{if(token!==sessionToken)return;d.querySelectorAll('button').forEach(x=>x.disabled=true);active++;$('start-demo').disabled=true;try{const r=await post('/api/proposals/'+encodeURIComponent(p.proposal_id)+'/decision',{approve});let message='تم رفض الإجراء.';if(approve){if(r.kind==='refund')message=r.refund_status==='pending_finance'?'تم تسجيل طلب الاسترداد بانتظار الموظف المالي. لم يُدفع مبلغ.':'تم تسجيل طلب الاسترداد. لا توجد مدفوعات فعلية.';else if(r.kind==='escalation')message='تم تسجيل التصعيد بانتظار المشرف.';else message=r.rescheduled?'تم تغيير الموعد بعد موافقتك.':'تم الحجز بعد موافقتك.';}await refresh();$('pending').prepend(node('p',message,'notice success'));}catch(e){d.append(node('p',e.message,'notice error'));d.querySelectorAll('button').forEach(x=>x.disabled=false);}finally{active--;$('start-demo').disabled=active>0;}};d.append(b);}$('pending').append(d);}}catch(e){$('pending').replaceChildren(node('div',e.message,'empty'));}}
 $('refresh').onclick=refresh;
@@ -135,4 +347,44 @@ for(const option of $('service-action').options){
  chooser.querySelector('.choices').append(button);
 }
 setTab('services');
+// Keep input values, verification and pending actions in place across language changes.
+let english=false;
+const originals=new WeakMap();
+const fragments=Object.keys(translations).filter(key=>key.includes('\n')||key.trim()!==key||key.startsWith('تم العثور')).sort((a,b)=>b.length-a.length);
+function translateText(value){
+ const key=value.trim();
+ if(Object.hasOwn(translations,key))return value.replace(key,translations[key]);
+ return fragments.reduce((out,part)=>out.replaceAll(part,translations[part]),value);
+}
+function localize(root){
+ if(root.nodeType===3){
+  if(root.parentElement?.closest('script,style,.msg span,.policy pre,.policy p,textarea,#language'))return;
+  const original=originals.get(root)??root.data;
+  originals.set(root,original);
+  const next=english?translateText(original):original;
+  if(root.data!==next)root.data=next;
+  return;
+ }
+ if(root.nodeType!==1)return;
+ for(const attr of ['aria-label','placeholder','data-q','data-policy']){
+  if(!root.hasAttribute(attr))continue;
+  const values=originals.get(root)||{};
+  values[attr]??=root.getAttribute(attr);
+  originals.set(root,values);
+  root.setAttribute(attr,english?translations[values[attr]]||values[attr]:values[attr]);
+ }
+ root.childNodes.forEach(localize);
+}
+new MutationObserver(records=>{
+ for(const item of records)item.addedNodes.forEach(localize);
+}).observe(document.body,{childList:true,subtree:true});
+$('language').onclick=()=>{
+ english=!english;
+ document.documentElement.lang=english?'en':'ar';
+ document.documentElement.dir=english?'ltr':'rtl';
+ $('language').lang=english?'ar':'en';
+ $('language').textContent=english?'العربية':'English';
+ document.title=english?'Rafeeq':'رفيق | Rafeeq';
+ localize(document.body);
+};
 </script></body></html>
