@@ -4,15 +4,15 @@ Rafeeq helps people check fees and follow up on applications in Madar, a fiction
 
 I built it as an individual project for [SDAIA Academy’s Advanced Agentic AI Systems Engineering course](https://github.com/SDAIAAcademy/agentic-ai).
 
-![Rafeeq desktop portal with Arabic navigation and language switch](docs/images/rafeeq-portal.png)
+![Rafeeq desktop portal in English](docs/images/rafeeq-portal-en.png)
 
-[Mobile view](docs/images/rafeeq-mobile.png)
+[Mobile view](docs/images/rafeeq-mobile-en.png)
 
 ## How it works
 
-Ask “How much does a 3 m² illuminated sign cost?” The AI assistant checks the policy and calculates the fee of **750 SAR**. You can also use the calculator directly.
+Select **Choose a service** to check an application, book an inspection or request a refund. Use the sample details to verify your identity. You can review each request before you confirm it.
 
-To track an application, verify it with the sample details. You can then book an inspection or request a refund. Nothing changes until you confirm. No real money is involved.
+For a quick fee estimate, open **Fee calculator** or ask the AI assistant in **Chat**. For example, a permit for a 3 m² illuminated sign costs **750 SAR**.
 
 ## Run locally
 
