@@ -1,16 +1,16 @@
 # Rafeeq
 
-Rafeeq helps people check fees and follow up on applications in Madar, a fictional municipality. It works in Arabic and English.
+Rafeeq is an AI assistant for Madar, a fictional city. It helps people check permit fees, track applications and book inspections in Arabic or English.
 
 I built it as an individual project for [SDAIA Academy’s Advanced Agentic AI Systems Engineering course](https://github.com/SDAIAAcademy/agentic-ai).
 
-![Rafeeq desktop portal in English](docs/images/rafeeq-portal-en.png)
+![Rafeeq desktop portal in English](docs/images/rafeeq-portal-fees-en.png)
 
-[Mobile view](docs/images/rafeeq-mobile-en.png)
+[Mobile view](docs/images/rafeeq-mobile-fees-en.png)
 
 ## How it works
 
-The AI assistant looks up municipal policies and uses the same fee calculator as the web app. A permit for a 3 m² illuminated sign costs **750 SAR** under policy POL-02.
+Rafeeq looks up city rules and uses the same fee calculator as the web app. A permit for a 3 m² illuminated sign costs **750 SAR** under policy POL-02.
 
 Sample applicants can check their application status, book inspections and request refunds. Each change requires confirmation. No real payments are made.
 
