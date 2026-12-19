@@ -1,6 +1,6 @@
 # Rafeeq
 
-Rafeeq is an Arabic and English AI assistant for municipal services. Ask “How much does a 3 m² illuminated sign cost?” and Rafeeq can look up the policy, use the fee calculator and explain the 750 SAR charge. After verification, it can check your application and prepare requests for your approval.
+Rafeeq helps people check fees and follow up on applications in Madar, a fictional municipality. It works in Arabic and English.
 
 I built it as an individual project for [SDAIA Academy’s Advanced Agentic AI Systems Engineering course](https://github.com/SDAIAAcademy/agentic-ai).
 
@@ -10,13 +10,9 @@ I built it as an individual project for [SDAIA Academy’s Advanced Agentic AI S
 
 ## How it works
 
-Select **EN** or **عربي** beside the Rafeeq logo to switch languages without losing your current session.
+Ask “How much does a 3 m² illuminated sign cost?” The AI assistant checks the policy and calculates the fee of **750 SAR**. You can also use the calculator directly.
 
-- Calculate fees and search the five local policy documents without signing in. A 3 m² illuminated sign costs 750 SAR under POL-02.
-- Select **ابدأ الخدمة** to check an application, book or change an inspection, request a refund or escalate a delay.
-- Use **تعبئة بيانات التجربة** in the verification form to fill in the sample details. Review each proposed action before approving or rejecting it.
-
-Madar is fictional. Use synthetic data only. The app records actions in SQLite and never transfers money. Refunds over 1,000 SAR also require finance review.
+To track an application, verify it with the sample details. You can then book an inspection or request a refund. Nothing changes until you confirm. No real money is involved.
 
 ## Run locally
 
@@ -29,7 +25,7 @@ uv sync --frozen
 uv run uvicorn rafeeq.api:app --host 127.0.0.1 --port 8000
 ```
 
-Open the address printed in the terminal. Direct services work without an API key. For optional Arabic or English chat, copy `.env.example` to `.env`, set `OPENROUTER_API_KEY` and restart the server. Keep the key private.
+Open the address printed in the terminal. Only chat needs an API key. To enable it, copy `.env.example` to `.env`, set `OPENROUTER_API_KEY` and restart the server. Keep the key private.
 
 ## Tests
 
@@ -37,11 +33,7 @@ Open the address printed in the terminal. Direct services work without an API ke
 uv run pytest
 ```
 
-The [local search benchmark](evaluations/retrieval/results/REPORT.md) measures policy retrieval. The [assistant evaluation](results/README.md) tracks live model testing separately.
-
-## Built with
-
-Python · FastAPI · SQLite · scikit-learn · MCP · OpenRouter
+In the [policy search test](evaluations/retrieval/results/REPORT.md), the best search method found the right policy first for 24 of 26 questions. [Chat evaluation](results/README.md) is still pending.
 
 [User guide](docs/USER_GUIDE.md) · [Technical notes](docs/TECHNICAL.md) · [Security](docs/SECURITY.md) · [Data credits](data/ATTRIBUTION.md)
 

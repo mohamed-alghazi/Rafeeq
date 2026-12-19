@@ -1,7 +1,6 @@
-# Full-assistant evaluation status
+# Chat evaluation
 
-No live model evaluations have been completed: `OPENROUTER_API_KEY` was unavailable during validation.
-The 84 passing automated tests validate application behavior and integration controls, not model answer quality.
+Neither configuration has been tested with a live model yet. The automated tests cover the app and its tools. They do not measure the quality of chat replies.
 
 | Configuration | Planned tasks | Completed live tasks | Pass rate |
 |---|---:|---:|---|
@@ -12,7 +11,7 @@ The 84 passing automated tests validate application behavior and integration con
 uv run --frozen python -m rafeeq.evaluate tasks.jsonl --config A B --trials 1
 ```
 
-Resume an interrupted run without repeating scored outcomes:
+To continue an interrupted run:
 
 ```bash
 uv run --frozen python -m rafeeq.evaluate tasks.jsonl --config A B --trials 1 --resume
