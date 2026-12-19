@@ -10,13 +10,13 @@ I built it as an individual project for [SDAIA Academy’s Advanced Agentic AI S
 
 ## How it works
 
-Select **Choose a service** to check an application, book an inspection or request a refund. Use the sample details to verify your identity. You can review each request before you confirm it.
+The AI assistant looks up municipal policies and uses the same fee calculator as the web app. A permit for a 3 m² illuminated sign costs **750 SAR** under policy POL-02.
 
-For a quick fee estimate, open **Fee calculator** or ask the AI assistant in **Chat**. For example, a permit for a 3 m² illuminated sign costs **750 SAR**.
+Sample applicants can check their application status, book inspections and request refunds. Each change requires confirmation. No real payments are made.
 
 ## Run locally
 
-Install Python 3.11+ and uv.
+Python 3.11+ · uv
 
 ```bash
 git clone https://github.com/mohamed-alghazi/Rafeeq.git
@@ -25,7 +25,7 @@ uv sync --frozen
 uv run uvicorn rafeeq.api:app --host 127.0.0.1 --port 8000
 ```
 
-Open the address printed in the terminal. Only chat needs an API key. To enable it, copy `.env.example` to `.env`, set `OPENROUTER_API_KEY` and restart the server. Keep the key private.
+Optional environment variables · `OPENROUTER_API_KEY` (chat)
 
 ## Tests
 
