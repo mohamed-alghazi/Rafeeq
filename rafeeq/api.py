@@ -212,6 +212,6 @@ def decision(proposal_id: str, body: Decision, actor=Depends(verified)):
 
 
 @app.get('/fonts/{weight}.woff2', include_in_schema=False)
-def arabic_font(weight: Literal['500', '700']):
+def arabic_font(weight: Literal['500', '700', '800']):
     return FileResponse(Path(__file__).with_name('fonts') / f'{weight}.woff2',
                         media_type='font/woff2')
