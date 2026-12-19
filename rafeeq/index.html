@@ -45,8 +45,14 @@ html[dir=ltr] .visual{right:0;left:auto}
 .nav{direction:ltr}.navlinks{justify-content:center;gap:40px;color:#182b48}
 html[dir=rtl] .navlinks{direction:rtl}
 .brand{background:#090909;color:white;padding:9px 17px 11px;border-radius:7px;font-size:31px}
-#language{color:#132b52;border:1px solid #cdd8e9;border-radius:24px;padding:7px 18px}
-#language:hover{background:#edf4ff}
+.wrap.nav{max-width:1600px;padding-inline:clamp(16px,4vw,68px);justify-content:flex-start;gap:20px}
+.nav .navlinks{flex:none;margin-left:auto;gap:clamp(22px,3vw,52px)}
+#language{direction:ltr;gap:0;display:flex;align-items:center}
+#language button{color:#59667b;font-size:14px;background:transparent;padding:9px 10px;font-weight:600}
+#language button[aria-pressed=true],#language button:hover{color:#1458cc;font-weight:800}
+#language button:lang(ar){font-size:16px}
+#language span{width:1px;height:15px;background:#c3ccda}
+@media(max-width:720px){.wrap.nav{gap:9px}}
 #connection:empty{display:none}
 .hero h1:lang(ar){font-size:clamp(42px,4.5vw,64px);line-height:1.19}
 .hero p:lang(ar){font-size:19px;line-height:1.8}
@@ -76,8 +82,9 @@ label:lang(ar),.muted:lang(ar),.notice:lang(ar),.tabs button:lang(ar){font-size:
 <body>
 <header class="topbar"><div class="wrap nav">
 <a href="#" class="brand" lang="en">Rafeeq</a>
+<div id="language" role="group" aria-label="Language / اللغة"><button lang="en" aria-pressed="false">EN</button><span aria-hidden="true"></span><button lang="ar" aria-pressed="true">عربي</button></div>
 <nav class="navlinks" aria-label="التنقل"><a href="#services">الخدمات</a><a href="#workspace">مركز الخدمة</a><a href="#account">التحقق من الطلب</a></nav>
-<div class="nav-actions"><button id="language" class="plain" lang="en">English</button></div>
+
 </div></header>
 <section class="hero"><div class="wrap">
 <div><div class="eyebrow">خدمات مدار البلدية · مشروع تجريبي</div><h1>خدماتك البلدية،<br>أقرب إليك.</h1><p>كم رسوم لوحتك؟ ومتى موعد الفحص؟ اسأل رفيق، مساعدك بالذكاء الاصطناعي، أو اختر خدمتك مباشرة.</p><div class="hero-actions"><button class="primary" id="choose" aria-haspopup="dialog">ابدأ الخدمة ←</button><a class="outline" href="#workspace" data-tab="policy">استعرض السياسات</a></div></div>
@@ -409,12 +416,13 @@ function localize(root){
 new MutationObserver(records=>{
  for(const item of records)item.addedNodes.forEach(localize);
 }).observe(document.body,{childList:true,subtree:true});
-$('language').onclick=()=>{
- english=!english;
+$('language').onclick=event=>{
+ if(!event.target.matches('button'))return;
+ english=event.target.lang==='en';
+ for(const button of $('language').querySelectorAll('button'))button.setAttribute('aria-pressed',String(button===event.target));
  document.documentElement.lang=english?'en':'ar';
  document.documentElement.dir=english?'ltr':'rtl';
- $('language').lang=english?'ar':'en';
- $('language').textContent=english?'العربية':'English';
+
  document.title=english?'Rafeeq':'رفيق | Rafeeq';
  localize(document.body);
 };
