@@ -1,6 +1,6 @@
 # Try Rafeeq
 
-[Open the demo](https://rafeeq-demo-pcbf.onrender.com/) · [Project overview](../README.md)
+[Local setup and project overview](../README.md)
 
 Rafeeq is an AI assistant for a fictional municipality. All example applications and identity details are made up.
 
@@ -8,9 +8,13 @@ Rafeeq is an AI assistant for a fictional municipality. All example applications
 
 Type a policy question and select **Search policies**. This searches the policy documents directly without an AI-provider request. The A/B selector changes the local search method.
 
+## Use direct services without an AI key
+
+Select **Requests**, **Fees**, or **Policies** in the service center. The fee calculator calls the same deterministic fee function as the agent; policy search retrieves the source document locally. Verify an applicant to check a record or prepare an inspection, reschedule, refund or escalation directly. Approve or reject prepared proposals separately. No external model is invoked by these controls.
+
 ## Start an AI conversation
 
-Click **Start demo**, write a question and select **Ask AI**.
+Configure the AI provider in the environment, select **Conversation**, write a question and select **Send**. The conversation tab indicates when the model is unavailable.
 
 Ask “What is the fee for a 3 m² illuminated sign?” The expected amount is 750 SAR with source POL-02. Follow-up questions use the current session's conversation.
 

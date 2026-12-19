@@ -8,16 +8,20 @@ Built for [Advanced Agentic AI Systems Engineering - SDAIA Academy](https://gith
 - **Team:** Individual
 - **Data:** Synthetic Madar records only
 
-![Rafeeq showing real local policy-search results](docs/images/policy-search.png)
+![Rafeeq Arabic service portal — local browser screenshot](docs/images/rafeeq-portal.png)
 
 ## Getting started
 
-[Open Rafeeq](https://rafeeq-demo-pcbf.onrender.com/) and click **Start demo**.
+Run the project locally:
 
-1. Start a new demo session and ask a question, such as “What is the fee for a 3 m² illuminated sign?”
-2. For a direct policy lookup, use **Search policies**. This runs locally without an AI-provider request.
-3. To check an application or prepare an action, complete the verification form using the synthetic details below. Do not enter real personal information.
-4. Review any pending action and choose **Approve** or **Reject**. Preparing a request does not execute it.
+```bash
+uv sync --frozen
+uv run uvicorn rafeeq.api:app --host 127.0.0.1 --port 8000
+```
+
+Open the local address printed by Uvicorn. No AI key is required for the direct service portal: calculate fees, search policies, or verify a synthetic applicant and check application status. Inspection bookings, rescheduling, refunds and escalations prepare proposals for human approval through the same protected workflow. AI chat remains optional and requires an available configured provider.
+
+Use only the synthetic verification details below. Do not enter real personal information.
 
 | Demo verification field | Value |
 |---|---|
@@ -30,6 +34,8 @@ Each session has its own conversation and pending requests. The sample applicati
 [Visitor guide and example requests](docs/USER_GUIDE.md)
 
 ## Features
+
+- Arabic-first responsive service portal with a key-free calculator, direct services and local policy search.
 
 - Answers policy questions and calculates fees with a source reference.
 - Checks the applicant's identity before opening private application details.
@@ -81,7 +87,7 @@ The command returns exit code 1 when a retrieval case mismatches, while still sa
 
 **Full-assistant evaluation is separate:** the 25-task prompt A/B suite checks generated answers, calculations, identity rules, pending actions and security. It remains at **0/25 executed per prompt setting**, because the OpenRouter key is unavailable. The local search scores do not satisfy that end-to-end execution requirement. [Full-assistant evaluation status](results/README.md).
 
-**84 automated application tests pass**, including real MCP integration, private-session boundaries, approvals and local-search access. These are not live model scores.
+**88 automated application tests pass**, including real MCP integration, private-session boundaries, approvals and local-search access. These are not live model scores. A browser smoke check also exercised fee calculation (750 SAR), policy lookup, verification, application status, refund proposal and approval on a local database.
 
 ## Security: the risk and the protection
 
