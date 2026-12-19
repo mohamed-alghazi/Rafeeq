@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field, ConfigDict, StrictBool
 
 from rafeeq.agent import OpenRouterProvider, run_agent
 from rafeeq.store import Store
+from rafeeq.domain import calculate_fee
 from rafeeq.provider_errors import provider_settings, safe_failure, leaves
 
 load_dotenv()
@@ -71,6 +72,55 @@ class PolicySearch(StrictBody):
 
 class Decision(StrictBody):
     approve: StrictBool
+
+
+class FeeRequest(StrictBody):
+    permit_type: Literal['BLD','REN','SGN','FTR','EVT']
+    area: float = Field(default=0, ge=0, le=1_000_000, allow_inf_nan=False)
+    days: int = Field(default=1, ge=1, le=365, strict=True)
+    illuminated: StrictBool = False
+    structural: StrictBool = False
+    social_security: StrictBool = False
+    primary_residence: StrictBool = False
+
+
+class ServiceRequest(StrictBody):
+    action: Literal['application','inspections','inspection','reschedule','refund','escalation']
+    application_id: str = Field(default='', max_length=40)
+    inspection_id: str = Field(default='', max_length=80)
+    day: str = Field(default='', max_length=10)
+
+
+@app.post('/api/fees')
+def fee(body: FeeRequest):
+    """Calculate an exact synthetic-policy fee without contacting an AI provider."""
+    try:
+        return calculate_fee(**body.model_dump())
+    except ValueError as exc:
+        raise HTTPException(422, str(exc))
+
+
+@app.post('/api/services')
+def direct_service(body: ServiceRequest, actor=Depends(verified)):
+    """Direct, key-free access to the same verified and approval-gated tools."""
+    token, owner = actor
+    app_id = body.application_id.strip().upper()
+    try:
+        if body.action == 'application':
+            result = store.application(app_id, owner)
+        elif body.action == 'inspections':
+            result = store.inspections(app_id, owner)
+        elif body.action == 'inspection':
+            result = store.propose(app_id, body.day, owner, token)
+        elif body.action == 'reschedule':
+            result = store.reschedule(body.inspection_id, body.day, owner, token)
+        elif body.action == 'refund':
+            result = store.refund(app_id, owner, token)
+        else:
+            result = store.escalate(app_id, owner, token)
+        return {'local': True, 'action': body.action, 'result': result}
+    except ValueError as exc:
+        raise HTTPException(409, str(exc))
 
 
 @app.get('/', include_in_schema=False)
