@@ -14,19 +14,6 @@ The AI assistant looks up municipal policies and uses the same fee calculator as
 
 Sample applicants can check their application status, book inspections and request refunds. Each change requires confirmation. No real payments are made.
 
-## Run locally
-
-Python 3.11+ · uv
-
-```bash
-git clone https://github.com/mohamed-alghazi/Rafeeq.git
-cd Rafeeq
-uv sync --frozen
-uv run uvicorn rafeeq.api:app --host 127.0.0.1 --port 8000
-```
-
-Optional environment variables · `OPENROUTER_API_KEY` (chat)
-
 ## Tests
 
 ```bash
